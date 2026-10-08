@@ -33,6 +33,7 @@ require("aerial").setup({
   close_on_select = true,
   close_automatic_events = { "unfocus", "switch_buffer", "unsupported" },
   autojump = true,
+  on_first_symbols = require("aerial").tree_close_all,
 })
 vim.keymap.set("n", "<F4>", function() require("aerial").toggle() end, { desc = "Toggle Aerial" })
 
