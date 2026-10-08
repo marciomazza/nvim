@@ -45,7 +45,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
           local cwd = vim.uv.cwd() or ""
           local pick
           for _, loc in ipairs(results) do
-            local path = vim.uri_to_filepath(loc.uri or "")
+            local path = vim.uri_to_fname(loc.uri or "")
             if path:sub(1, #cwd) == cwd then
               pick = loc
               break
@@ -53,7 +53,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
           end
           pick = pick
             or vim.tbl_filter(
-              function(loc) return not vim.uri_to_filepath(loc.uri or ""):match("/node_modules/") end,
+              function(loc) return not vim.uri_to_fname(loc.uri or ""):match("/node_modules/") end,
               results
             )[1]
             or results[1]
