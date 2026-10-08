@@ -64,6 +64,7 @@ local function jj_set_ref(buf)
 end
 
 MiniDiff.setup({
+  mappings = { goto_prev = "[c", goto_next = "]c" },
   source = {
     name = "jj",
     attach = function(buf)
