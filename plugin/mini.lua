@@ -39,7 +39,19 @@ vim.api.nvim_create_autocmd("FileType", {
 ------------------------------------------------------------------------------------------
 setup("mini.cursorword")
 setup("mini.statusline")
+-- Reader buffers (markdown-table-wrap) are unlisted, so no tab would be "current".
+-- mini.tabline reads the current buffer via nvim_get_current_buf; point it at the source.
 setup("mini.tabline")
+local make_tabline_string = MiniTabline.make_tabline_string
+MiniTabline.make_tabline_string = function()
+  local source = vim.b.markdown_table_wrap_source
+  if not source then return make_tabline_string() end
+  local get_current_buf = vim.api.nvim_get_current_buf
+  vim.api.nvim_get_current_buf = function() return source end
+  local ok, result = pcall(make_tabline_string)
+  vim.api.nvim_get_current_buf = get_current_buf
+  return ok and result or ""
+end
 
 ------------------------------------------------------------------------------------------
 --- mini.diff (reference from jj: parent change, or grandparent when @ is empty)
