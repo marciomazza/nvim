@@ -100,7 +100,10 @@ MiniDiff.setup({
           vim.b[buf].first_change_jumped = true
           -- only jump if the cursor hasn't already been placed elsewhere (e.g. by a
           -- navigation command that opened this buffer)
-          if vim.api.nvim_get_current_buf() == buf and vim.deep_equal(vim.api.nvim_win_get_cursor(0), { 1, 0 }) then
+          if
+            vim.api.nvim_get_current_buf() == buf
+            and vim.deep_equal(vim.api.nvim_win_get_cursor(0), { 1, 0 })
+          then
             MiniDiff.goto_hunk("first", { wrap = false })
           end
         end,
