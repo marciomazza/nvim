@@ -17,7 +17,7 @@ require("fff").setup({
   layout = {
     height = 1,
     width = 1,
-    preview_size = function(cols) return 90 / cols end,
+    preview_size = function(cols) return math.min(90 / cols, 0.6) end,
     min_list_height = 0,
     preview_position = "right",
     flex = false,
