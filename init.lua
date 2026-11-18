@@ -134,5 +134,5 @@ vim.api.nvim_create_user_command(
   { desc = "Highlights ANSI termcodes in curbuf" }
 )
 
-require("vim._core.ui2").enable()
+require("vim._core.ui2").enable({ msg = { target = "msg" } })
 require("utils")
