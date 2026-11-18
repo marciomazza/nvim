@@ -34,7 +34,7 @@ require("nightfox").setup({
   groups = { dayfox = { TabLineSel = { bg = "#dbd1dd" } } },
 })
 require("newpaper").setup({})
-local cyberdream_bg = "#FFFCF0"
+local cyberdream_bg = "#FFFFFF"
 local function shade(hex, factor)
   local r, g, b =
     tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
