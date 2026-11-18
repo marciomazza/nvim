@@ -7,6 +7,9 @@ vim.api.nvim_create_autocmd("User", {
   callback = function(event) Snacks.rename.on_rename_file(event.data.from, event.data.to) end,
 })
 
+-- Rex usa libghostty e responde OK ao kitty graphics, mas o snacks não o reconhece
+if vim.env.TERM_PROGRAM == "rex" then vim.env.SNACKS_GHOSTTY = "1" end
+
 ---@type snacks.Config
 require("snacks").setup({
   bigfile = { enabled = true },
